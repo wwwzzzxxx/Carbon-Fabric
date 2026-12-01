@@ -22,8 +22,8 @@ Each row corresponds to one Minecraft version and one Fabric JAR. The table show
 | 1.21.10 | `carbon-1.21.10.9-fabric.16.jar` | ≥ 0.15.11 | ≥ 21 |
 | 1.21.11 | `carbon-1.21.11.9-fabric.16.jar` | ≥ 0.15.11 | ≥ 21 |
 | 26.1.2 | `carbon-26.1.2.9-fabric.16.jar` | ≥ 0.18.4 | ≥ 25 |
-| 26.2 | `carbon-26.2.9-fabric.17.jar` | ≥ 0.18.4 | ≥ 25 |
-| 26.3 | `carbon-26.3.9-fabric.16.jar` | ≥ 0.18.4 | ≥ 25 |
+| 26.2 | `carbon-26.2.9-fabric.18.jar` | ≥ 0.18.4 | ≥ 25 |
+| 26.3 | `carbon-26.3.9-fabric.17.jar` | ≥ 0.18.4 | ≥ 25 |
 
 ## Build / 构建
 

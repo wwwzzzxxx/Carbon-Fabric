@@ -162,7 +162,7 @@ public final class DroppedItemBatchRenderer {
     public void beginItemExtraction(Vec3 position) {
         StaticItemRenderStates.begin(position, generation, !failed && Carbon.CONFIG.enabled.get()
                 && Carbon.CONFIG.optimizeDroppedItems.get() && Carbon.CONFIG.skipVisibilityChecks.get()
-                && !Carbon.CONFIG.physicalDroppedItems.get() && Carbon.Client.IRIS.canInstance()
+                && !Carbon.CONFIG.physicalDroppedItems.get() && (Carbon.Client.IRIS.canInstance() || Carbon.Client.IRIS.canUseVulkan())
                 && !Carbon.Client.IRIS.active() && (externalDropTransforms || !entityTransforms.requiresEntityTransforms()));
     }
 

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import first.carbon.Carbon;
 import first.carbon.client.ItemOutlineBatchRenderer;
+import first.carbon.client.NativeItemBatches;
 import first.carbon.compat.ItemGeometry;
 import first.carbon.compat.RenderCompat;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
@@ -28,6 +29,7 @@ public abstract class ItemModelSubmissionMixin extends RenderTypeFeatureRenderer
     @Unique private final List<Object> carbon$owners = new ArrayList<>();
     @Unique private final Map<List<BakedQuad>, ItemGeometry> carbon$frameModels = new IdentityHashMap<>();
     @Unique private final ItemOutlineBatchRenderer carbon$outlines = new ItemOutlineBatchRenderer();
+    @Unique private final NativeItemBatches carbon$batches = new NativeItemBatches(false);
     @Unique private int carbon$group;
     @Unique private int carbon$sharedOutlineGroup;
 
@@ -37,23 +39,27 @@ public abstract class ItemModelSubmissionMixin extends RenderTypeFeatureRenderer
         carbon$sharedOutlineGroup = -1;
         carbon$frameModels.clear();
         carbon$outlines.beginFrame();
+        carbon$batches.begin();
     }
 
     @Override
     public void finishPrepare(FeatureFrameContext context) {
         carbon$outlines.upload();
+        carbon$batches.upload();
     }
 
     @Override
     public void finishExecute(FeatureFrameContext context) {
         super.finishExecute(context);
         carbon$outlines.finishFrame();
+        carbon$batches.finish();
     }
 
     @Override
     public void close() {
         carbon$frameModels.clear();
         carbon$outlines.close();
+        carbon$batches.close();
     }
 
     @ModifyVariable(method = "buildGroup", at = @At("HEAD"), argsOnly = true, ordinal = 0)
@@ -74,6 +80,9 @@ public abstract class ItemModelSubmissionMixin extends RenderTypeFeatureRenderer
             return carbon$outlines.prepare(index, submits) ? List.of() : submits;
         }
 
+        if (Carbon.Client.IRIS.canUseVulkan()) {
+            return ((NativeItemBatches.GroupOrder) this).carbon$strictlyOrdered() ? submits : carbon$batches.items(index, submits);
+        }
         Object owner = carbon$owners.get(index);
         List<ItemFeatureRenderer.Submit> remaining = null;
         for (var submit : submits) {
@@ -119,6 +128,7 @@ public abstract class ItemModelSubmissionMixin extends RenderTypeFeatureRenderer
                              List<ItemFeatureRenderer.Submit> submits, boolean ordered) {
         if (index == carbon$sharedOutlineGroup) Carbon.Client.DROPPED_RENDERER.drawOutlines(pass);
         carbon$outlines.draw(index, pass);
+        carbon$batches.draw(index, pass, carbon$batches.pipeline.normal);
         Carbon.Client.RENDERER.flushOwner(carbon$owners.get(index));
         super.executeGroup(context, stage, pass, index, submits, ordered);
     }

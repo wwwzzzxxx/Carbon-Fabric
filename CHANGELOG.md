@@ -1,5 +1,11 @@
 # 更新记录
 
+## Native Vulkan rendering on Minecraft 26.2 and 26.3 — 2026-12-01
+
+- Released `26.2.9-fabric.18` and `26.3.9-fabric.17`. Carbon detects the active graphics backend and batches repeated opaque dropped-item models and entity shadows on Vulkan.
+- Enchanted and translucent items use Minecraft's native rendering path. On 26.3, shadow batching supports Improved Transparency.
+- Tested both versions on OpenGL and Vulkan, including Vulkan with Sodium 0.9.2. Resource reloads and camera movement were checked in-game.
+
 ## Visible-item limits and entity shadows — 2026-11-11
 
 - Use Carbon's visible-item selection with Tweakeroo's configured item limit. Batched and native items share the same budget; zero limits and facing away submit no item models or shadows.

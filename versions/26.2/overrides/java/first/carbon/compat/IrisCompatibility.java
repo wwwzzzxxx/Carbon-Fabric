@@ -20,8 +20,14 @@ public final class IrisCompatibility {
     }
     public boolean active(){return active;}
     public boolean canInstance() {
+        return supportsBackend("OpenGL");
+    }
+    public boolean canUseVulkan() {
+        return supportsBackend("Vulkan");
+    }
+    private boolean supportsBackend(String name) {
         return (!present || !blocked && !active)
-                && ((first.carbon.mixin.GpuDeviceAccess)(Object)com.mojang.blaze3d.systems.RenderSystem.getDevice()).carbon$backend().getClass().getName().contains(".opengl.");
+                && name.equalsIgnoreCase(com.mojang.blaze3d.systems.RenderSystem.getDevice().getDeviceInfo().backendName());
     }
     public boolean shadowPass(){return false;}
     public boolean vanillaShadows(){return !present;}

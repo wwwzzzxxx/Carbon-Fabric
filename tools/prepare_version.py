@@ -1,6 +1,6 @@
 """Generate a version overlay without modifying the verified baseline sources."""
 from pathlib import Path
-import json,shutil,sys
+import json,re,shutil,sys
 project=Path(sys.argv[1]).resolve();destination=Path(sys.argv[2]).resolve();root=project.parent.parent
 assert root==Path(__file__).resolve().parent.parent and project.parent==root/'versions'
 assert destination.is_relative_to(project/'build')
@@ -138,6 +138,30 @@ if providers:
 for file in (project/'overrides').rglob('*'):
     if file.is_file():
         target=destination/file.relative_to(project/'overrides');target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,target)
+
+if project.name in {'26.2', '26.3'}:
+    native = root/'src/renderstate/vulkan'
+    for source in native.rglob('*'):
+        if not source.is_file():
+            continue
+        target = destination/source.relative_to(native)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = source.read_text(encoding='utf8')
+        if project.name == '26.2':
+            # RenderPearl's vertex/buffer API was still in Blaze3D on 26.2.
+            for old, new in {
+                'com.mojang.renderpearl.api.GpuFormat': 'com.mojang.blaze3d.GpuFormat',
+                'com.mojang.renderpearl.api.buffers.': 'com.mojang.blaze3d.buffers.',
+                'com.mojang.renderpearl.api.commands.RenderPass': 'com.mojang.blaze3d.systems.RenderPass',
+                'com.mojang.renderpearl.api.pipeline.PrimitiveTopology': 'com.mojang.blaze3d.PrimitiveTopology',
+                'com.mojang.renderpearl.api.pipeline.': 'com.mojang.blaze3d.pipeline.',
+                'com.mojang.renderpearl.api.vertex.': 'com.mojang.blaze3d.vertex.',
+            }.items():
+                content = content.replace(old, new)
+            if source.suffix == '.vsh':
+                content = re.sub(r'layout\(location = \d+\) ', '', content)
+                content = content.replace('#include <', '#moj_import <').replace('#extension GL_ARB_separate_shader_objects : require\n', '')
+        target.write_text(content, encoding='utf8')
 patches=json.loads((project/'patches.json').read_text(encoding='utf8')) if (project/'patches.json').exists() else []
 for patch in patches:
     path=destination/patch['file'];text=path.read_text(encoding='utf8');actual=text.count(patch['old'])

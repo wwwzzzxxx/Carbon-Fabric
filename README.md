@@ -6,6 +6,8 @@ Thanks to **First_sight (FirstSight)** for creating Carbon and sharing its sourc
 
 Carbon for Fabric is an unofficial client-side port of Carbon. It caches item model geometry and uses GPU instancing to draw repeated dropped items. The benefit is most visible when many items occupy the same area, such as the output of a large farm. Each supported Minecraft version has its own build. [Supported versions](VERSIONS.md)
 
+On Minecraft 26.2 and 26.3, Carbon follows the graphics backend selected in Video Settings. The Vulkan path batches repeated opaque dropped-item models and entity shadows, including when running with Sodium 0.9.2.
+
 ## Benchmark
 
 RTX 5060 Ti native OpenGL, 1280×720, a 1.5 GiB Java heap, and an eight-core JVM budget. The fixed view contains 3,000 ticking flint and steel drops. Entity shadows are enabled and shader packs are disabled. The Sodium stack includes Iris and Lithium. OptiFine G8 uses a separate 1.16.5 profile. Each row uses one isolated client and two four-second windows per setting. Values are average FPS / 1% low. Unlimited and 4096 both draw 3,000 items. The 512 limit draws 512 items.

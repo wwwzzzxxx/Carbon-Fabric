@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom' }
-version = '26.3.9-fabric.16'
+version = '26.3.9-fabric.17'
 group = 'first.carbon'
 base { archivesName = 'carbon' }
 repositories { mavenCentral(); maven { url='https://api.modrinth.com/maven' } }

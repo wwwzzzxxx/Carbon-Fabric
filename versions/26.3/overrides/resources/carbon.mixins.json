@@ -19,6 +19,8 @@
     "GlEncoderAccess",
     "GlBufferAccess",
     "FeatureRenderDispatcherMixin",
+    "FeatureGroupOrderMixin",
+    "ShadowModelSubmissionMixin",
     "JpegTextureCompatMixin",
     "ImageReadLimitMixin",
     "CommandEncoderAccess",
