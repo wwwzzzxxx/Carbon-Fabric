@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -110,8 +111,20 @@ public final class ItemBatchRenderer {
             return buffers.bufferSource();
         }
         // Pickup particles flush their source even when Iris still has the world batches queued.
-        if (pickupSource == null) pickupSource = MultiBufferSource.immediate(new BufferBuilder(256));
+        if (pickupSource == null) pickupSource = createPickupBuffer();
         return pickupSource;
+    }
+
+    private static MultiBufferSource.BufferSource createPickupBuffer() {
+        // Vanilla requests the base and glint consumers together. Match RenderBuffers' glint order.
+        Map<RenderType, BufferBuilder> glintBuffers = new LinkedHashMap<>();
+        for (RenderType layer : new RenderType[] {
+                RenderType.armorGlint(), RenderType.armorEntityGlint(), RenderType.glint(), RenderType.glintDirect(),
+                RenderType.glintTranslucent(), RenderType.entityGlint(), RenderType.entityGlintDirect()
+        }) {
+            glintBuffers.put(layer, new BufferBuilder(layer.bufferSize()));
+        }
+        return MultiBufferSource.immediateWithBuffers(glintBuffers, new BufferBuilder(256));
     }
 
     public boolean setCapturing(boolean value) {

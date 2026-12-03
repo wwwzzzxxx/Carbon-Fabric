@@ -1,6 +1,6 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' }
 
-version = '1.16.5.9-fabric.19'
+version = '1.16.5.9-fabric.20'
 group = 'first.carbon'
 base { archivesName = 'carbon' }
 repositories { mavenCentral() }

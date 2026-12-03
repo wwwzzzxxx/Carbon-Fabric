@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.16.5.9-fabric.20 — 2026-12-04
+
+- Fix a crash when picking up enchanted items with Iris installed and shaders disabled. The pickup animation renders the item model and glint in separate buffers, independent of the ground-item batches. ([#4](https://github.com/wwwzzzxxx/Carbon-Fabric/issues/4))
+
 ## Native Vulkan rendering on Minecraft 26.2 and 26.3 — 2026-12-01
 
 - Released `26.2.9-fabric.18` and `26.3.9-fabric.17`. Carbon detects the active graphics backend and batches repeated opaque dropped-item models and entity shadows on Vulkan.
