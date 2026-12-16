@@ -1,5 +1,12 @@
 # 更新记录
 
+## 26.4.9-fabric.1 — 2026-12-16
+
+- Added Minecraft 26.4 support for Fabric. Install Fabric API for 26.4 and use Java 25.
+- Adapted item, outline and shadow drawing to the new render pass layouts and pipeline variants. The Vulkan path also supports Improved Transparency.
+- Updated the in-game settings screen for the new GUI extraction API.
+- Test note for Windows: repeated resource reloads sometimes terminated the client on Temurin 25.0.5.1, including in a control run without Carbon. The underlying cause remains unconfirmed. With `-Xss4M` in the test JVM, 15 consecutive OpenGL reloads and 6 Vulkan reloads completed. Further testing is needed to establish whether this prevents the crash on other systems.
+
 ## 1.16.5.9-fabric.20 — 2026-12-04
 
 - Fix a crash when picking up enchanted items with Iris installed and shaders disabled. The pickup animation renders the item model and glint in separate buffers, independent of the ground-item batches. ([#4](https://github.com/wwwzzzxxx/Carbon-Fabric/issues/4))

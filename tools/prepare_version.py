@@ -54,9 +54,9 @@ if project.name == '1.21.8':
                         '        var pipeline = composite.renderPipeline;')
                .replace('                        glUniformMatrix4fv(glGetUniformLocation(mask, "Projection"), false, projection.get(matrix));\n', ''))
     (destination/'java/first/carbon/client/DroppedItemOutline.java').write_text(outline, encoding='utf8')
-if shared_dropped_outlines or project.name in {'1.21.8', '26.3'}:
+if shared_dropped_outlines or project.name in {'1.21.8', '26.3', '26.4'}:
     shutil.copytree(root/'src/outline/resources', destination/'resources', dirs_exist_ok=True)
-retained_items = project.name in {'1.21.10', '1.21.11', '26.1.2', '26.2', '26.3'}
+retained_items = project.name in {'1.21.10', '1.21.11', '26.1.2', '26.2', '26.3', '26.4'}
 if retained_items:
     shutil.copytree(root/'src/renderstate/java', destination/'java', dirs_exist_ok=True)
     shutil.copytree(root/'src/renderstate/resources', destination/'resources', dirs_exist_ok=True)
@@ -64,11 +64,11 @@ if retained_items:
     visibility_source = section_visibility.read_text(encoding='utf8')
     if project.name == '1.21.10':
         visibility_source = visibility_source.replace('isSectionCompiledAndVisible', 'isSectionCompiled')
-    if project.name in {'26.2', '26.3'}:
+    if project.name in {'26.2', '26.3', '26.4'}:
         visibility_source = (visibility_source.replace('@Mixin(LevelRenderer.class)', '@Mixin(LevelExtractor.class)')
                              .replace('import net.minecraft.core.BlockPos;', 'import net.minecraft.client.renderer.extract.LevelExtractor;\nimport net.minecraft.core.BlockPos;')
                              .replace('method = "extractVisibleEntities"', 'method = "isEntityVisible"'))
-    if project.name == '26.3':
+    if project.name in {'26.3', '26.4'}:
         visibility_source = (visibility_source.replace('BlockPos;)Z', 'BlockPos;J)Z')
                              .replace('BlockPos pos, Operation', 'BlockPos pos, long fadeDuration, Operation')
                              .replace('original.call(renderer, pos)', 'original.call(renderer, pos, fadeDuration)'))
@@ -96,10 +96,10 @@ if retained_items:
         limit = destination/'java/first/carbon/mixin/ItemLimitExtractionMixin.java'
         limit.write_text(limit.read_text(encoding='utf8').replace('state.LevelRenderState', 'state.level.LevelRenderState')
                          .replace('state/LevelRenderState', 'state/level/LevelRenderState'), encoding='utf8')
-    if project.name in {'26.2', '26.3'}:
+    if project.name in {'26.2', '26.3', '26.4'}:
         extraction = destination/'java/first/carbon/mixin/LevelExtractorItemStatesMixin.java'
         shutil.copy2(root/'src/renderstate/extractor/LevelExtractorItemStatesMixin.java', extraction)
-        if project.name == '26.3':
+        if project.name in {'26.3', '26.4'}:
             extraction.write_text(extraction.read_text(encoding='utf8').replace(
                 'levelRenderer::isSectionCompiledAndVisible',
                 'position -> levelRenderer.isSectionCompiledAndVisible(position, net.minecraft.util.Util.toMillis('
@@ -135,11 +135,13 @@ if providers:
         probe = probe.replace(flag+' = false;', flag+' = true;')
     (java/'compat/EntityOutlineCompatibility.java').write_text(probe, encoding='utf-8')
 
-for file in (project/'overrides').rglob('*'):
+# 26.4 builds on the RenderPearl overlay introduced in 26.3.
+overrides = (project.parent/'26.3' if project.name == '26.4' else project)/'overrides'
+for file in overrides.rglob('*'):
     if file.is_file():
-        target=destination/file.relative_to(project/'overrides');target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,target)
+        target=destination/file.relative_to(overrides);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,target)
 
-if project.name in {'26.2', '26.3'}:
+if project.name in {'26.2', '26.3', '26.4'}:
     native = root/'src/renderstate/vulkan'
     for source in native.rglob('*'):
         if not source.is_file():
@@ -162,6 +164,15 @@ if project.name in {'26.2', '26.3'}:
                 content = re.sub(r'layout\(location = \d+\) ', '', content)
                 content = content.replace('#include <', '#moj_import <').replace('#extension GL_ARB_separate_shader_objects : require\n', '')
         target.write_text(content, encoding='utf8')
+if project.name == '26.4':
+    shutil.copytree(project/'overrides', destination, dirs_exist_ok=True)
+    for source in (destination/'java').rglob('*.java'):
+        content = source.read_text(encoding='utf8')
+        updated = (content.replace('com.mojang.renderpearl.api.vertex.VertexFormat', 'com.mojang.blaze3d.vertex.VertexFormat')
+                   .replace('com.mojang.renderpearl.api.pipeline.RenderPipeline', 'com.mojang.blaze3d.pipeline.RenderPipeline')
+                   .replace('net.minecraft.client.renderer.RenderPipelines', 'net.minecraft.client.renderer.pipeline.RenderPipelines'))
+        if content != updated:
+            source.write_text(updated, encoding='utf8')
 patches=json.loads((project/'patches.json').read_text(encoding='utf8')) if (project/'patches.json').exists() else []
 for patch in patches:
     path=destination/patch['file'];text=path.read_text(encoding='utf8');actual=text.count(patch['old'])
@@ -350,6 +361,8 @@ for name in buffered_outline_mixins:
         data['client'].append(name)
 if 'OutlineShaderMixin' not in data['client']:
     data['client'].append('OutlineShaderMixin')
+if not re_lookup_version and 'ReEntityOutlinerItemLookupMixin' in data['client']:
+    data['client'].remove('ReEntityOutlinerItemLookupMixin')
 if re_lookup_version and 'ReEntityOutlinerItemLookupMixin' not in data['client']:
     data['client'].append('ReEntityOutlinerItemLookupMixin')
 if shared_dropped_outlines and project.name != '26.2':
@@ -360,7 +373,7 @@ if retained_items:
     data['client'].extend(['ItemStateExtractionMixin', 'RetainedItemSubmissionMixin', 'ItemLimitExtractionMixin'])
     data['client'].extend(['ItemFrustumAccess', 'ItemVisibilityMixin', 'ItemSectionVisibilityMixin',
                            'ItemDrawPacketMixin', 'ItemSimulationTickMixin'])
-    if project.name in {'26.2', '26.3'}:
+    if project.name in {'26.2', '26.3', '26.4'}:
         data['client'].append('LevelExtractorItemStatesMixin')
 if tuple(map(int,project.name.split('.'))) >= (1,21,5):
     assert 'ItemModelSubmissionMixin' in data['client'], 'Generic item submission hook must be registered'

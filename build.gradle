@@ -1,4 +1,4 @@
-plugins { id 'net.fabricmc.fabric-loom-remap' version '1.18.4' }
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.19.7' }
 version = mod_version
 group = 'first.carbon'
 base { archivesName = 'carbon' }

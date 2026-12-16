@@ -71,6 +71,10 @@
     {
       "minecraft": "26.3",
       "java": 25
+    },
+    {
+      "minecraft": "26.4",
+      "java": 25
     }
   ]
 }

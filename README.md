@@ -8,6 +8,8 @@ Carbon for Fabric is an unofficial client-side port of Carbon. It caches item mo
 
 On Minecraft 26.2 and 26.3, Carbon follows the graphics backend selected in Video Settings. The Vulkan path batches repeated opaque dropped-item models and entity shadows, including when running with Sodium 0.9.2.
 
+On Minecraft 26.4, Carbon also supports both OpenGL and Vulkan. Vulkan batches include opaque dropped items and entity shadows, including the three shadow passes used with Improved Transparency.
+
 ## Benchmark
 
 RTX 5060 Ti native OpenGL, 1280×720, a 1.5 GiB Java heap, and an eight-core JVM budget. The fixed view contains 3,000 ticking flint and steel drops. Entity shadows are enabled and shader packs are disabled. The Sodium stack includes Iris and Lithium. OptiFine G8 uses a separate 1.16.5 profile. Each row uses one isolated client and two four-second windows per setting. Values are average FPS / 1% low. Unlimited and 4096 both draw 3,000 items. The 512 limit draws 512 items.

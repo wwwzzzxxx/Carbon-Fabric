@@ -24,6 +24,7 @@ Each row corresponds to one Minecraft version and one Fabric JAR. The table show
 | 26.1.2 | `carbon-26.1.2.9-fabric.16.jar` | ≥ 0.18.4 | ≥ 25 |
 | 26.2 | `carbon-26.2.9-fabric.18.jar` | ≥ 0.18.4 | ≥ 25 |
 | 26.3 | `carbon-26.3.9-fabric.17.jar` | ≥ 0.18.4 | ≥ 25 |
+| 26.4 | `carbon-26.4.9-fabric.1.jar` | ≥ 0.18.4 | ≥ 25 |
 
 ## Build / 构建
 
@@ -45,6 +46,7 @@ The selected JAR is under `versions/<Minecraft>/build/libs`. The 1.18.2 target u
 
 - `src/main` contains the 1.18.2 base. `src/legacy`, `src/bufferedentities` and `src/renderstate` contain shared adapters for other rendering pipelines.
 - `versions/<Minecraft>/overrides` and `patches.json` describe the changes for each version.
+- The 26.4 build uses the 26.3 overlay as its base, then applies the 26.4 overrides and patches.
 - `tools/prepare_version.py` assembles the version sources in `build/generated`. Make changes in the source and override directories.
 
 The [benchmark](BENCHMARK.md) documents the tested setups and compatibility checks.

@@ -1,0 +1,86 @@
+[
+  {
+    "file": "java/first/carbon/client/ItemOutlineBatchRenderer.java",
+    "old": ".pipeline()",
+    "new": ".nonOitPipeline",
+    "count": 3
+  },
+  {
+    "file": "java/first/carbon/client/DroppedItemBatchRenderer.java",
+    "old": ".pipeline()",
+    "new": ".nonOitPipeline",
+    "count": 2
+  },
+  {
+    "file": "java/first/carbon/client/NativeItemBatches.java",
+    "old": ".pipeline()",
+    "new": ".nonOitPipeline",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/ItemOutlineBatchRenderer.java",
+    "old": "? CULL : NO_CULL);",
+    "new": "? CULL : NO_CULL, net.minecraft.client.renderer.RenderPassLayouts.COLOR_ONLY.subpass(0));",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/GpuItemBatch.java",
+    "old": "mesh.drawState().format()",
+    "new": "DefaultVertexFormat.ENTITY",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/GpuDroppedItemBatch.java",
+    "old": "mesh.drawState().format()",
+    "new": "entry.getKey().format()",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/StaticItemRenderStates.java",
+    "old": "Mth.clamp(minecraft.options",
+    "new": "Math.clamp(minecraft.options",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/ItemConfigScreen.java",
+    "old": "GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick",
+    "new": "GuiGraphicsExtractor graphics",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/ItemConfigScreen.java",
+    "old": "super.extractRenderState(graphics, mouseX, mouseY, partialTick)",
+    "new": "super.extractRenderState(graphics)",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/NativeItemBatches.java",
+    "old": "shadows ? RenderPipelines.ENTITY_SHADOW : RenderPipelines.ITEM_CUTOUT",
+    "new": "shadows",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/client/NativeItemBatches.java",
+    "old": "RenderPipelines.ITEM_CUTOUT",
+    "new": "NativeBatchPass.ITEM_CUTOUT",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/mixin/GlBufferAccess.java",
+    "old": "import com.mojang.renderpearl.backend.opengl.GlBuffer;",
+    "new": "",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/mixin/GlBufferAccess.java",
+    "old": "@Mixin(GlBuffer.class)",
+    "new": "@Mixin(targets=\"com.mojang.renderpearl.backend.opengl.GlBuffer\")",
+    "count": 1
+  },
+  {
+    "file": "java/first/carbon/mixin/GlEncoderAccess.java",
+    "old": "@Accessor(\"lastProgram\") void carbon$lastProgram(GlProgram value);",
+    "new": "@Accessor(\"stateManager\") GlStateManager carbon$stateManager();",
+    "count": 1
+  }
+]
