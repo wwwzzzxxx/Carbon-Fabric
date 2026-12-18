@@ -3,6 +3,7 @@ package first.carbon.compat;
 import com.mojang.blaze3d.vertex.*;
 import first.carbon.Carbon;
 import first.carbon.client.ItemBatchRenderer;
+import first.carbon.client.ShaderSource;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -401,7 +402,7 @@ public final class IrisCompatibility {
             text = text.substring(0, versionEnd + 1) + header + text.substring(versionEnd + 1) + "\n" + kernel;
             id = glCreateProgram();
             try (MemoryStack memory = MemoryStack.stackPush()) {
-                vertex = glCreateShader(GL_VERTEX_SHADER);glShaderSource(vertex, text);glCompileShader(vertex);
+                vertex = glCreateShader(GL_VERTEX_SHADER);ShaderSource.upload(vertex, text);glCompileShader(vertex);
                 if (glGetShaderi(vertex, GL_COMPILE_STATUS) == GL_FALSE) throw new IllegalStateException(glGetShaderInfoLog(vertex));
                 glAttachShader(id, vertex);
                 for (int shader : attached) if (glGetShaderi(shader, GL_SHADER_TYPE) != GL_VERTEX_SHADER) glAttachShader(id, shader);

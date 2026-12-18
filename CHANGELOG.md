@@ -1,5 +1,10 @@
 # 更新记录
 
+## AMD OpenGL compatibility for all 19 Fabric builds — 2026-12-18
+
+- Fixed an OpenGL crash that could occur on some AMD graphics drivers when toggling Iris shaders near large groups of dropped items.
+- Carbon now sends shader source as null-terminated UTF-8, following Minecraft's workaround for [MC-223021](https://bugs.mojang.com/browse/MC-223021).
+
 ## 26.4.9-fabric.1 — 2026-12-16
 
 - Added Minecraft 26.4 support for Fabric. Install Fabric API for 26.4 and use Java 25.

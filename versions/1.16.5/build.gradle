@@ -1,6 +1,6 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' }
 
-version = '1.16.5.9-fabric.20'
+version = '1.16.5.9-fabric.21'
 group = 'first.carbon'
 base { archivesName = 'carbon' }
 repositories { mavenCentral() }
@@ -15,7 +15,7 @@ dependencies {
 
 def generated = layout.buildDirectory.dir('generated/sources/carbon')
 tasks.register('prepareVersionSources', Sync) {
-    from('../../src/main/java') { include 'first/carbon/Carbon.java', 'first/carbon/compat/TweakerooVisibility.java' }
+    from('../../src/main/java') { include 'first/carbon/Carbon.java', 'first/carbon/compat/TweakerooVisibility.java', 'first/carbon/client/ShaderSource.java' }
     from('../../src/main/java') {
         include 'first/carbon/client/BufferedDropPoses.java', 'first/carbon/compat/BufferedDropProvider.java', 'first/carbon/mixin/BufferedDrop*.java'
         filter { String line -> line.replace('item.getXRot()', 'item.xRot').replace('item.getYRot()', 'item.yRot') }

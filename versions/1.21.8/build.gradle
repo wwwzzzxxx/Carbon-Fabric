@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' }
-version = '1.21.8.9-fabric.20'
+version = '1.21.8.9-fabric.21'
 group = 'first.carbon'
 base { archivesName = 'carbon' }
 repositories { mavenCentral(); maven { url='https://api.modrinth.com/maven' } }

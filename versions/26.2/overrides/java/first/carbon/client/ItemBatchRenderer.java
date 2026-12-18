@@ -414,7 +414,7 @@ public final class ItemBatchRenderer {
         int shader = glCreateShader(type);
         try (InputStream stream = getClass().getResourceAsStream("/assets/carbon/shaders/" + name)) {
             if (stream == null) throw new IllegalStateException("Missing shader " + name);
-            glShaderSource(shader, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+            ShaderSource.upload(shader, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
             glCompileShader(shader);
             if (glGetShaderi(shader, GL_COMPILE_STATUS) == GL_FALSE) throw new IllegalStateException(glGetShaderInfoLog(shader));
         } catch (Exception exception) {

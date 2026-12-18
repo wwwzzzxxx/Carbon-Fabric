@@ -834,7 +834,7 @@ public final class DroppedItemBatchRenderer {
             source = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
         }
         int shader = glCreateShader(type);
-        glShaderSource(shader, source);
+        ShaderSource.upload(shader, source);
         glCompileShader(shader);
         if (glGetShaderi(shader, GL_COMPILE_STATUS) == GL_FALSE) {
             String error = glGetShaderInfoLog(shader);

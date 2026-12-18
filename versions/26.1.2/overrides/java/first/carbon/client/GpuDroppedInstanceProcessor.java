@@ -13,7 +13,7 @@ final class GpuDroppedInstanceProcessor implements AutoCloseable {
         int created = 0;
         try (InputStream stream = getClass().getResourceAsStream("/assets/carbon/shaders/" + (physics ? "prepare_physics.comp" : "prepare_entities.comp"))) {
             if (stream == null) throw new IllegalStateException("Missing entity animation shader");
-            glShaderSource(shader, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+            ShaderSource.upload(shader, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
             glCompileShader(shader);
             if (glGetShaderi(shader, GL_COMPILE_STATUS) == GL_FALSE) throw new IllegalStateException(glGetShaderInfoLog(shader));
             created = glCreateProgram();

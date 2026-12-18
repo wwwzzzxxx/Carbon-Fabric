@@ -394,7 +394,7 @@ public final class ItemBatchRenderer {
             if (stream == null) throw new IllegalStateException("Missing shader " + name);
             ByteArrayOutputStream bytes = new ByteArrayOutputStream(); byte[] block = new byte[4096]; int size;
             while ((size = stream.read(block)) >= 0) bytes.write(block, 0, size);
-            glShaderSource(shader, new String(bytes.toByteArray(), StandardCharsets.UTF_8)); glCompileShader(shader);
+            ShaderSource.upload(shader, new String(bytes.toByteArray(), StandardCharsets.UTF_8)); glCompileShader(shader);
             if (glGetShaderi(shader, GL_COMPILE_STATUS) == GL_FALSE) throw new IllegalStateException(glGetShaderInfoLog(shader));
         } catch (Exception exception) { glDeleteShader(shader); throw exception; }
         return shader;
